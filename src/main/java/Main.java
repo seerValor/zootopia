@@ -1,5 +1,7 @@
 import model.Animal;
 import service.ZooService;
+import util.FileHandler;
+import util.InputHandler;
 import java.util.List;
 import java.util.Scanner;
 
@@ -7,6 +9,7 @@ public class Main {
     public static void main(String[] args) {
         ZooService zooService = new ZooService();
         Scanner scanner = new Scanner(System.in);
+        FileHandler fileHandler = new FileHandler("zootopia.txt");
         InputHandler input = new InputHandler(scanner);
         boolean isRunning = true;
 
@@ -44,6 +47,10 @@ public class Main {
                     }
                     break;
                 case 3:
+                    //Удалить из списка
+                    zooService.removeById(input.readInt("Введите ID удаляемого животного: "));
+                    break;
+                case 4:
                     //Выход
                     isRunning = false;
                     System.out.println("Выход из приложения");
@@ -57,9 +64,10 @@ public class Main {
 
     private static void printMenu() {
         System.out.println("\n--- Меню ---");
-        System.out.println("\n1. Добавить новое животное");
-        System.out.println("\n2. Показать всех животных");
-        System.out.println("\n3. Выход");
+        System.out.println("1. Добавить животное в реестр");
+        System.out.println("2. Показать реестр животных");
+        System.out.println("3. Удалить животное из реестра");
+        System.out.println("4. Выход");
         System.out.print("\nВыберите действие: ");
     }
 }
