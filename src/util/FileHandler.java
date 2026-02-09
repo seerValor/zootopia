@@ -2,11 +2,12 @@ package util;
 
 import model.Animal;
 import java.io.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FileHandler {
-    private String fileName;
+    private final String fileName;
 
     public FileHandler(String fileName) {
         this.fileName= fileName;
@@ -25,7 +26,8 @@ public class FileHandler {
                         animal.getLegs() + "|" +
                         animal.getFood() + "|" +
                         animal.getCoat() + "|" +
-                        animal.getArea();
+                        animal.getArea() + "|" +
+                        animal.getCreatedAt();
                 writer.write(line);
                 writer.newLine();
             }
@@ -59,8 +61,8 @@ public class FileHandler {
                     String food = parts[5];
                     String coat = parts[6];
                     String area = parts[7];
-
-                    animals.add(new Animal(id, name, species, age, legs, food, coat, area));
+                    LocalDateTime createdAt = LocalDateTime.parse(parts[8]);
+                    animals.add(new Animal(name, species, age, legs, food, coat, area, createdAt));
                 }
             }
             System.out.println("Данные загружены из файла: " + fileName);
